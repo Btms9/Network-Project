@@ -1,0 +1,17 @@
+# macOS system files
+.DS_Store
+
+# Internal working notes and course documents (not part of the submission)
+cahier_des_charges.md
+etat_du_projet.md
+Final_Project_Details_and_Guidelines-2.pdf
+Pasted*.png
+Final-archi.png
+
+# Duplicates and editable versions
+reference/
+topology/phase1.pkt
+report/*.docx
+
+# Python cache
+__pycache__/

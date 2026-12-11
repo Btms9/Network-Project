@@ -1,0 +1,283 @@
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname DSW-B
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+vtp mode transparent
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 20,40 priority 24576
+spanning-tree vlan 10,30,99,999 priority 28672
+!
+!
+!
+!
+!
+!
+vlan 10
+ name IT-RD
+!
+vlan 20
+ name DIRECTION-RH
+!
+vlan 30
+ name INVITES
+!
+vlan 40
+ name VOIP
+!
+vlan 99
+ name MANAGEMENT
+!
+vlan 999
+ name NATIF-INUTILISE
+!
+interface Loopback0
+ ip address 10.1.3.2 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description TRUNK to ACC1 Gi0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/2
+ description TRUNK to ACC2 Gi0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/3
+ description TRUNK to ACC3 Gi0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/4
+ description TRUNK to ACC4 Gi0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 40,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ description LACP member to DSW-A
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/24
+ description LACP member to DSW-A
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/1
+ description Routed link to CORE1 Gi0/2
+ no switchport
+ ip address 10.1.2.90 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPFkey2026
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description Routed link to CORE2 Gi0/2
+ no switchport
+ ip address 10.1.2.94 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPFkey2026
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description Gateway IT-RD
+ mac-address 0090.0c64.7901
+ ip address 10.1.0.3 255.255.255.0
+ ip helper-address 10.0.50.10
+ standby version 2
+ standby 10 ip 10.1.0.1
+ standby 10 preempt
+!
+interface Vlan20
+ description Gateway DIRECTION-RH
+ mac-address 0090.0c64.7902
+ ip address 10.1.1.3 255.255.255.128
+ ip helper-address 10.0.50.10
+ standby version 2
+ standby 20 ip 10.1.1.1
+ standby 20 priority 110
+ standby 20 preempt
+!
+interface Vlan30
+ description Gateway GUESTS
+ mac-address 0090.0c64.7903
+ ip address 10.1.1.131 255.255.255.128
+ ip helper-address 10.0.50.10
+ standby version 2
+ standby 30 ip 10.1.1.129
+ standby 30 preempt
+!
+interface Vlan40
+ description Gateway VOIP
+ mac-address 0090.0c64.7904
+ ip address 10.1.2.3 255.255.255.192
+ ip helper-address 10.0.50.10
+ standby version 2
+ standby 40 ip 10.1.2.1
+ standby 40 priority 110
+ standby 40 preempt
+!
+interface Vlan99
+ description Management DSW-B
+ mac-address 0090.0c64.7905
+ ip address 10.1.2.67 255.255.255.240
+ standby version 2
+ standby 99 ip 10.1.2.65
+ standby 99 preempt
+!
+router ospf 1
+ router-id 10.1.3.2
+ log-adjacency-changes
+ area 1 authentication message-digest
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan40
+ passive-interface Vlan99
+ network 10.1.0.0 0.0.3.255 area 1
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd # Authorized access only - ESILV network project - DSW-B #
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 7 0822455D0A16
+ login
+line vty 5 15
+ password 7 0822455D0A16
+ login
+!
+!
+!
+!
+end
+

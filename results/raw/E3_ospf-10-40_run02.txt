@@ -1,0 +1,41 @@
+C:\>ping -n 30 10.0.0.1
+
+Pinging 10.0.0.1 with 32 bytes of data:
+
+Reply from 10.0.0.1: bytes=32 time=11ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time=8ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time=12ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Request timed out.
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time=1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time=19ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+Reply from 10.0.0.1: bytes=32 time=18ms TTL=253
+Reply from 10.0.0.1: bytes=32 time<1ms TTL=253
+
+Ping statistics for 10.0.0.1:
+    Packets: Sent = 30, Received = 29, Lost = 1 (4% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 19ms, Average = 2ms
+
+C:\>

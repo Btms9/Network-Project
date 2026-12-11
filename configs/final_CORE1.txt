@@ -1,0 +1,225 @@
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname CORE1
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+vtp mode transparent
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 50,999 priority 24576
+!
+!
+!
+!
+!
+!
+vlan 50
+ name SERVEURS
+!
+vlan 999
+ name NATIF-INUTILISE
+!
+interface Loopback0
+ ip address 10.0.255.1 255.255.255.255
+!
+interface Port-channel1
+ description Core interconnect Po1
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description ROUTED link to R-EDGE Gi0/0
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPFkey2026
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/2
+ description TRUNK to SW-SRV Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 50,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ description Core interconnect Po1 member
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/24
+ description Core interconnect Po1 member
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/1
+ description ROUTED link to DSW-A Gi0/1
+ no switchport
+ ip address 10.1.2.81 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPFkey2026
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description Routed link to DSW-B Gi0/1
+ no switchport
+ ip address 10.1.2.89 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPFkey2026
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan50
+ description Gateway SERVERS
+ mac-address 00e0.a325.4801
+ ip address 10.0.50.2 255.255.255.224
+ ip ospf message-digest-key 1 md5 OSPFkey2026
+ standby version 2
+ standby 50 ip 10.0.50.1
+ standby 50 priority 110
+ standby 50 preempt
+!
+router ospf 1
+ router-id 10.0.255.1
+ log-adjacency-changes
+ area 1 range 10.1.0.0 255.255.252.0
+ area 1 authentication message-digest
+ area 0 authentication message-digest
+ network 10.1.2.80 0.0.0.15 area 1
+ network 10.0.0.0 0.0.255.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd # Acces reserve - Projet reseau ESILV - CORE1 #
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 7 0822455D0A16
+ login
+line vty 5 15
+ password 7 0822455D0A16
+ login
+!
+!
+!
+!
+end
+

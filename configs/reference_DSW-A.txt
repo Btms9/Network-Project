@@ -1,0 +1,228 @@
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname DSW-A
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+vtp mode transparent
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+vlan 10
+ name IT-RD
+!
+vlan 20
+ name DIRECTION-RH
+!
+vlan 30
+ name INVITES
+!
+vlan 40
+ name VOIP
+!
+vlan 99
+ name MANAGEMENT
+!
+vlan 999
+ name NATIF-INUTILISE
+!
+interface FastEthernet0/1
+ description TRUNK to ACC1 Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/2
+ description TRUNK to ACC2 Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/3
+ description TRUNK to ACC3 Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/4
+ description TRUNK to ACC4 Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 40,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ description ROUTE vers CORE1 Gi0/1
+ no switchport
+ ip address 10.1.2.82 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description Gateway IT-RD
+ mac-address 000b.bea0.8601
+ ip address 10.1.0.1 255.255.255.0
+ ip helper-address 10.0.50.10
+!
+interface Vlan20
+ description Gateway DIRECTION-RH
+ mac-address 000b.bea0.8602
+ ip address 10.1.1.1 255.255.255.128
+ ip helper-address 10.0.50.10
+!
+interface Vlan30
+ description Gateway GUESTS
+ mac-address 000b.bea0.8603
+ ip address 10.1.1.129 255.255.255.128
+ ip helper-address 10.0.50.10
+!
+interface Vlan40
+ description Gateway VOIP
+ mac-address 000b.bea0.8604
+ ip address 10.1.2.1 255.255.255.192
+ ip helper-address 10.0.50.10
+!
+interface Vlan99
+ description Gateway MANAGEMENT
+ mac-address 000b.bea0.8605
+ ip address 10.1.2.65 255.255.255.240
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.1.2.81 
+!
+ip flow-export version 9
+!
+!
+!
+banner motd # Acces reserve - Projet reseau ESILV - DSW-A #
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 7 0822455D0A16
+ login
+line vty 5 15
+ password 7 0822455D0A16
+ login
+!
+!
+!
+!
+end
+

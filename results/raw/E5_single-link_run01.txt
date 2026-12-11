@@ -1,0 +1,39 @@
+C:\>ping -n 30 10.1.1.1
+
+Pinging 10.1.1.1 with 32 bytes of data:
+
+Reply from 10.1.1.1: bytes=32 time=30ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time=15ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time=17ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time=12ms TTL=255
+Request timed out.
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time=9ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 10.1.1.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.1.1.1:
+    Packets: Sent = 30, Received = 29, Lost = 1 (4% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 30ms, Average = 2ms
